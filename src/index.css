@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* EcoTrack Design System - Warm and natural design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Brand Colors - Warm earth tones with olive and muted blues */
+    --background: 35 25% 96%;
+    --foreground: 25 20% 20%;
+
+    --card: 35 30% 98%;
+    --card-foreground: 25 20% 20%;
+
+    --popover: 35 30% 98%;
+    --popover-foreground: 25 20% 20%;
+
+    /* Primary - Warm olive green */
+    --primary: 75 35% 45%;
+    --primary-foreground: 35 30% 98%;
+    --primary-glow: 75 40% 55%;
+
+    /* Secondary - Warm terracotta */
+    --secondary: 25 30% 90%;
+    --secondary-foreground: 25 20% 25%;
+
+    /* Muted - Soft cream backgrounds */
+    --muted: 35 20% 92%;
+    --muted-foreground: 25 15% 50%;
+
+    /* Accent - Muted blue-grey */
+    --accent: 210 15% 88%;
+    --accent-foreground: 210 20% 35%;
+
+    /* Status colors */
+    --destructive: 5 75% 55%;
+    --destructive-foreground: 35 30% 98%;
+    --warning: 35 85% 65%;
+    --warning-foreground: 25 20% 20%;
+    --success: 75 35% 45%;
+    --success-foreground: 35 30% 98%;
+
+    /* UI Elements */
+    --border: 35 15% 85%;
+    --input: 35 15% 85%;
+    --ring: 75 35% 45%;
+
+    /* Warm gradients */
+    --gradient-eco: linear-gradient(135deg, hsl(75 35% 45%), hsl(75 40% 55%));
+    --gradient-earth: linear-gradient(180deg, hsl(35 25% 96%), hsl(35 20% 92%));
+    --gradient-sustainable: linear-gradient(135deg, hsl(210 15% 88%), hsl(75 25% 85%));
+    --gradient-glass: linear-gradient(135deg, hsla(35 30% 98% / 0.8), hsla(35 20% 92% / 0.6));
+
+    /* Shadows with warm theme */
+    --shadow-eco: 0 12px 35px -8px hsl(75 35% 45% / 0.15);
+    --shadow-card: 0 6px 20px -6px hsl(25 20% 20% / 0.08);
+    --shadow-glow: 0 0 25px hsl(75 40% 55% / 0.25);
+    --shadow-glass: 0 8px 32px hsla(25 20% 20% / 0.1);
+
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode with warm earth tones */
+    --background: 25 15% 10%;
+    --foreground: 35 25% 92%;
+
+    --card: 25 20% 14%;
+    --card-foreground: 35 25% 92%;
+
+    --popover: 25 20% 14%;
+    --popover-foreground: 35 25% 92%;
+
+    --primary: 75 30% 50%;
+    --primary-foreground: 25 15% 10%;
+    --primary-glow: 75 35% 60%;
+
+    --secondary: 25 20% 20%;
+    --secondary-foreground: 35 25% 92%;
+
+    --muted: 25 15% 18%;
+    --muted-foreground: 35 15% 65%;
+
+    --accent: 210 15% 25%;
+    --accent-foreground: 210 20% 75%;
+
+    --destructive: 5 70% 55%;
+    --destructive-foreground: 35 25% 92%;
+    --warning: 35 80% 65%;
+    --warning-foreground: 25 15% 10%;
+    --success: 75 30% 50%;
+    --success-foreground: 25 15% 10%;
+
+    --border: 25 15% 25%;
+    --input: 25 15% 25%;
+    --ring: 75 30% 50%;
+
+    --gradient-eco: linear-gradient(135deg, hsl(75 30% 45%), hsl(75 35% 55%));
+    --gradient-earth: linear-gradient(180deg, hsl(25 15% 10%), hsl(25 15% 18%));
+    --gradient-sustainable: linear-gradient(135deg, hsl(210 15% 25%), hsl(75 20% 30%));
+    --gradient-glass: linear-gradient(135deg, hsla(25 20% 14% / 0.8), hsla(25 15% 18% / 0.6));
+    --shadow-eco: 0 12px 35px -8px hsl(75 30% 45% / 0.2);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Enhanced animations */
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 15px hsl(var(--primary) / 0.2); }
+    50% { box-shadow: 0 0 30px hsl(var(--primary) / 0.4); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s infinite;
+  }
+}
+
+@layer components {
+  /* Modern button variants */
+  .btn-eco {
+    @apply bg-gradient-eco text-primary-foreground shadow-eco rounded-xl px-6 py-3 font-medium;
+    @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-glow;
+  }
+
+  .btn-earth {
+    @apply bg-secondary/80 text-secondary-foreground border border-border rounded-xl;
+    @apply backdrop-blur-sm hover:bg-secondary transition-all duration-300;
+  }
+
+  /* Glass morphism card styles */
+  .card-glass {
+    @apply backdrop-blur-md bg-gradient-glass border border-border/50 rounded-2xl shadow-glass;
+  }
+
+  .card-eco {
+    @apply bg-card border border-border rounded-2xl shadow-card;
+  }
+
+  .card-metric {
+    @apply bg-gradient-to-br from-card to-secondary/30 border border-border/50 rounded-2xl;
+    @apply shadow-card backdrop-blur-sm hover:shadow-eco transition-all duration-500;
+  }
+
+  /* Navigation styles */
+  .nav-item-active {
+    @apply text-primary font-medium;
+  }
+
+  .nav-item {
+    @apply text-muted-foreground transition-all duration-300 hover:text-primary hover:scale-105;
+  }
+
+  /* Glass container */
+  .glass-container {
+    @apply backdrop-blur-md bg-gradient-glass border border-border/30 rounded-2xl;
+  }
+
+  /* Segmented control */
+  .segment-control {
+    @apply bg-muted/50 p-1 rounded-xl backdrop-blur-sm border border-border/30;
+  }
+
+  .segment-active {
+    @apply bg-primary text-primary-foreground shadow-sm;
+  }
+
+  .segment-inactive {
+    @apply text-muted-foreground hover:text-foreground transition-colors duration-200;
+  }
+}
